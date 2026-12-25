@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathiha Amreen M U — Data Engineer | Data Analyst</title>
+<meta name="description" content="Portfolio of Mathiha Amreen M U, Data Engineer and Data Analyst based in Coimbatore, India. Python, SQL, Power BI, BigQuery and ETL pipelines. Open to opportunities, immediate joiner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#102a33;--muted:#5b7280;--accent:#0e5a6d;--accent-dark:#083f4d;--accent-soft:#e6f2f4;--bg:#fbfcfc;--card:#ffffff;--border:#e2ebee;--radius:18px;--shadow:0 10px 30px rgba(8,63,77,.08)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:50;background:rgba(251,252,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:800;font-size:1.05rem;color:var(--ink);letter-spacing:-.01em}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{color:var(--muted);font-weight:500;font-size:.95rem}
+  .nav-links a:hover{color:var(--accent);text-decoration:none}
+  @media(max-width:640px){.nav-links{gap:16px}.nav-links a{font-size:.88rem}.brand{font-size:.95rem}}
+  .hero{padding:72px 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent-dark);font-size:.85rem;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:20px}
+  .badge::before{content:'';width:8px;height:8px;border-radius:50%;background:#1db954}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  .hero h1 .name{color:var(--accent)}
+  .role{font-size:clamp(1.05rem,2.2vw,1.3rem);font-weight:600;color:var(--accent-dark);margin-top:14px}
+  .tagline{color:var(--muted);font-size:1.05rem;margin-top:10px;max-width:52ch}
+  .location{color:var(--muted);font-size:.95rem;margin-top:14px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+  .btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:600;font-size:.98rem;transition:transform .15s ease,box-shadow .15s ease}
+  .btn:hover{text-decoration:none;transform:translateY(-2px)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(14,90,109,.25)}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-outline{border:1.5px solid var(--accent);color:var(--accent);background:#fff}
+  .socials{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:.95rem;font-weight:500}
+  .hero-photo{justify-self:center;width:min(360px,100%)}
+  .hero-photo img{width:100%;aspect-ratio:756/852;object-fit:cover;border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--border)}
+  @media(max-width:820px){.hero{padding:48px 0 40px}.hero-grid{grid-template-columns:1fr;gap:36px;text-align:center}.tagline{margin-left:auto;margin-right:auto}.hero-actions,.socials{justify-content:center}.hero-photo{order:-1;width:min(260px,80%)}}
+  section{padding:64px 0}
+  section.alt{background:#f3f8f9}
+  .kicker{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+  h2{font-size:clamp(1.6rem,3.2vw,2.2rem);letter-spacing:-.02em;font-weight:800;margin:8px 0 14px}
+  .section-intro{color:var(--muted);max-width:70ch;margin-bottom:36px}
+  .featured-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:36px}
+  .featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .featured-card h3{font-size:1.35rem;letter-spacing:-.01em;margin-bottom:12px}
+  .featured-card p{color:var(--muted);margin-bottom:14px}
+  .featured-card img{border-radius:14px;border:1px solid var(--border)}
+  .pipeline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0}
+  .pipe-step{background:var(--accent-soft);color:var(--accent-dark);font-weight:600;font-size:.85rem;padding:9px 14px;border-radius:10px;text-align:center}
+  .pipe-step small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+  .pipe-arrow{color:var(--accent);font-weight:700}
+  .vision{background:var(--accent-dark);color:#eaf4f6;border-radius:14px;padding:24px;margin-top:8px}
+  .vision h4{color:#fff;margin-bottom:8px;font-size:1.05rem}
+  .vision p{color:#cfe3e8;margin:0}
+  @media(max-width:820px){.featured-grid{grid-template-columns:1fr}.featured-card{padding:24px}}
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .skill-card h3{font-size:1.1rem;margin-bottom:6px}
+  .skill-card .note{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+  .chips li{background:var(--accent-soft);color:var(--accent-dark);font-weight:500;font-size:.9rem;padding:7px 14px;border-radius:999px}
+  .chips.foundational li{background:#f1f4f5;color:var(--muted);border:1px dashed #c9d8dd}
+  @media(max-width:820px){.skills-grid{grid-template-columns:1fr}}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .filter-btn{border:1.5px solid var(--border);background:#fff;color:var(--muted);font:inherit;font-weight:600;font-size:.9rem;padding:8px 18px;border-radius:999px;cursor:pointer;transition:all .15s ease}
+  .filter-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s ease}
+  .project-card:hover{transform:translateY(-4px)}
+  .project-card.hidden{display:none}
+  .project-card .thumb{border-bottom:1px solid var(--border);cursor:zoom-in}
+  .project-card .thumb img{width:100%;aspect-ratio:1600/1242;object-fit:cover}
+  .project-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .track{align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent-dark);padding:4px 11px;border-radius:999px}
+  .project-body h3{font-size:1.15rem;letter-spacing:-.01em;line-height:1.35}
+  .project-body p{color:var(--muted);font-size:.95rem;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+  .tags li{font-size:.8rem;font-weight:500;color:var(--muted);border:1px solid var(--border);padding:3px 10px;border-radius:999px}
+  .project-link{font-weight:600;font-size:.95rem}
+  @media(max-width:820px){.projects-grid{grid-template-columns:1fr}}
+  .timeline{position:relative;margin-left:10px;padding-left:34px;border-left:2px solid var(--border)}
+  .timeline-item{position:relative;padding-bottom:34px}
+  .timeline-item:last-child{padding-bottom:0}
+  .timeline-item::before{content:'';position:absolute;left:-43px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+  .timeline-item .when{color:var(--accent);font-weight:700;font-size:.88rem;letter-spacing:.04em}
+  .timeline-item h3{font-size:1.12rem;margin:4px 0 2px}
+  .timeline-item .org{color:var(--muted);font-weight:500;margin-bottom:8px}
+  .timeline-item p{color:var(--muted);max-width:72ch}
+  .two-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .info-card h3{font-size:1.08rem;margin-bottom:6px}
+  .info-card p{color:var(--muted);font-size:.95rem}
+  .info-card .meta{color:var(--accent);font-weight:600;font-size:.88rem;margin-top:10px}
+  @media(max-width:820px){.two-grid{grid-template-columns:1fr}}
+  .contact-panel{background:linear-gradient(135deg,var(--accent-dark),var(--accent));color:#eaf4f6;border-radius:24px;padding:52px 40px;text-align:center}
+  .contact-panel h2{color:#fff}
+  .contact-panel p{color:#cfe3e8;max-width:60ch;margin:0 auto 28px}
+  .contact-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .contact-links a{background:rgba(255,255,255,.12);color:#fff;font-weight:600;font-size:.95rem;padding:12px 22px;border-radius:12px;border:1px solid rgba(255,255,255,.35)}
+  .contact-links a:hover{background:rgba(255,255,255,.22);text-decoration:none}
+  @media(max-width:640px){.contact-panel{padding:40px 22px}}
+  footer{padding:34px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.92rem;text-align:center}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(6,32,40,.88);display:none;align-items:center;justify-content:center;padding:24px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:min(1100px,100%);max-height:88vh;border-radius:14px}
+  .lightbox-close{position:absolute;top:18px;right:22px;background:none;border:none;color:#fff;font-size:2rem;line-height:1;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">My <span>Portfolio</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="badge">Open to work · Immediate joiner</span>
+        <h1>Hi, I'm <span class="name">Mathiha Amreen M&nbsp;U</span></h1>
+        <p class="role">Data Engineer | Data Analyst</p>
+        <p class="tagline">Turning data into insights — I build ETL pipelines, clean and model data, and create dashboards that help teams make better decisions.</p>
+        <p class="location">📍 Coimbatore, India · Open to Chennai, Bengaluru, Hyderabad &amp; remote</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View My Work</a>
+          <a class="btn btn-outline" href="assets/mathiha-amreen-resume.pdf" download>Download Résumé</a>
+        </div>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/mathiha-amreen-mu-data/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/mathiha-amreen-mu-data" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:mathihaamreen.mubca@gmail.com">mathihaamreen.mubca@gmail.com</a>
+        </div>
+      </div>
+      <div class="hero-photo reveal">
+        <img src="assets/profile.jpg" alt="Mathiha Amreen M U">
+      </div>
+    </div>
+  </div>
+
+  <section class="alt" id="featured">
+    <div class="wrap">
+      <p class="kicker reveal">Featured Project</p>
+      <h2 class="reveal">Enterprise Payment Data Engineering &amp; Fraud Analytics</h2>
+      <div class="featured-card reveal">
+        <div class="featured-grid">
+          <div>
+            <h3>From raw payments to fraud insights</h3>
+            <p>An end-to-end data engineering platform for payment data: ingesting transactions from multiple sources, transforming them through Bronze–Silver–Gold layers, loading a warehouse, and powering fraud analytics on top.</p>
+            <div class="pipeline" aria-label="Pipeline: Source to ETL to Warehouse to Analytics">
+              <span class="pipe-step">Source<small>Payment systems</small></span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-step">ETL<small>Bronze · Silver · Gold</small></span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-step">Warehouse<small>Modelled tables</small></span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-step">Analytics<small>Fraud dashboard</small></span>
+            </div>
+            <div class="vision">
+              <h4>My Vision</h4>
+              <p>Reliable, well-modelled data is the foundation of every good decision. I aim to build pipelines that are clean, validated and easy to trust — so analysis and dashboards always start from data people can believe in.</p>
+            </div>
+            <p style="margin-top:18px"><a class="project-link" href="https://github.com/mathiha-amreen-mu-data/Enterprise-Payment-Data-Engineering-Fraud-Analytics-Platform" target="_blank" rel="noopener">View on GitHub →</a></p>
+          </div>
+          <img src="assets/projects/enterprise-payment.png" alt="Enterprise Payment Data Engineering and Fraud Analytics dashboard" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <p class="kicker reveal">About Me</p>
+      <h2 class="reveal">Operations experience, data mindset</h2>
+      <p class="section-intro reveal" style="font-size:1.05rem">I'm a BCA graduate transitioning from operations and CRM into data, with 2.5 years of professional experience working with customer data, reporting and technical operations. That background taught me how businesses actually use data day to day — and now I build the pipelines and dashboards behind it. I completed a project-based Data Engineering internship at SWYNEX and have built six data projects across Data Engineering, Data Analytics and Data &amp; AI using Python, SQL, Power BI, BigQuery and ETL tools.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="skills">
+    <div class="wrap">
+      <p class="kicker reveal">Skills</p>
+      <h2 class="reveal">What I work with</h2>
+      <p class="section-intro reveal">Core tools I use in my projects, plus the tools I'm currently strengthening.</p>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3>Core Skills</h3>
+          <p class="note">Used across my projects and internship work.</p>
+          <ul class="chips">
+            <li>Python</li><li>SQL</li><li>Pandas</li><li>Power BI</li><li>Tableau</li>
+            <li>Advanced Excel</li><li>MySQL</li><li>PostgreSQL</li><li>BigQuery</li>
+            <li>ETL / ELT</li><li>Data Warehousing</li><li>Git / GitHub</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Foundational — Currently Strengthening</h3>
+          <p class="note">Learning and practising these now; basic working level.</p>
+          <ul class="chips foundational">
+            <li>Apache Airflow</li><li>Spark / PySpark</li><li>Azure Data Factory</li>
+            <li>Databricks</li><li>Snowflake</li><li>dbt</li><li>AWS Basics</li>
+            <li>REST APIs</li><li>Linux</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <p class="kicker reveal">Projects</p>
+      <h2 class="reveal">Six projects, three tracks</h2>
+      <p class="section-intro reveal">Data Engineering, Data Analytics and Data &amp; AI projects. Click a dashboard image to view it larger, or open the GitHub repository for each project.</p>
+      <div class="filters reveal" role="group" aria-label="Filter projects by track">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="data-engineer">Data Engineer</button>
+        <button class="filter-btn" data-filter="data-analyst">Data Analyst</button>
+        <button class="filter-btn" data-filter="data-ai">Data &amp; AI</button>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card reveal" data-track="data-engineer">
+          <div class="thumb"><img src="assets/projects/enterprise-payment.png" alt="Enterprise Payment Data Engineering dashboard" loading="lazy"></div>
+          <div class="project-body">
+            <span class="track">Data Engineer</span>
+            <h3>Enterprise Payment Data Engineering &amp; Fraud Analytics</h3>
+            <p>End-to-end payment data platform: ingestion, Bronze–Silver–Gold ETL transformations, warehouse modelling and fraud analytics reporting.</p>
+            <ul class="tags"><li>Python</li><li>SQL</li><li>ETL</li><li>Data Warehousing</li></ul>
+            <a class="project-link" href="https://github.com/mathiha-amreen-mu-data/Enterprise-Payment-Data-Engineering-Fraud-Analytics-Platform" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+        <article class="project-card reveal" data-track="data-engineer">
+          <div class="thumb"><img src="assets/projects/incremental-order-events.png" alt="Incremental Order Events ETL pipeline dashboard" loading="lazy"></div>
+          <div class="project-body">
+            <span class="track">Data Engineer</span>
+            <h3>Incremental Order Events ETL Pipeline</h3>
+            <p>Incremental ETL pipeline for order events — loading only new and changed records, with validation checks before warehouse loading.</p>
+            <ul class="tags"><li>Python</li><li>SQL</li><li>Incremental Loading</li><li>ETL</li></ul>
+            <a class="project-link" href="https://github.com/mathiha-amreen-mu-data/incremental-order-events-etl-pipeline" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+        <article class="project-card reveal" data-track="data-analyst">
+          <div class="thumb"><img src="assets/projects/ecommerce-analytics.png" alt="E-Commerce Analytics dashboard" loading="lazy"></div>
+          <div class="project-body">
+            <span class="track">Data Analyst</span>
+            <h3>E-Commerce Analytics (Target Brazil)</h3>
+            <p>SQL analysis of a Brazilian e-commerce dataset — orders, revenue, customers and delivery performance explored through queries and charts.</p>
+            <ul class="tags"><li>SQL</li><li>BigQuery</li><li>Data Analysis</li></ul>
+            <a class="project-link" href="https://github.com/mathiha-amreen-mu-data/Sql-Data-Analysis-Project" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+        <article class="project-card reveal" data-track="data-analyst">
+          <div class="thumb"><img src="assets/projects/superstore-sales.png" alt="Superstore Sales dashboard" loading="lazy"></div>
+          <div class="project-body">
+            <span class="track">Data Analyst</span>
+            <h3>Superstore Sales Dashboard</h3>
+            <p>Interactive sales dashboard showing sales and profit by category, region and time, built for quick business insights.</p>
+            <ul class="tags"><li>Power BI</li><li>DAX</li><li>Excel</li><li>Dashboard</li></ul>
+            <a class="project-link" href="https://github.com/mathiha-amreen-mu-data/superstore-sales-dashboard" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+        <article class="project-card reveal" data-track="data-ai">
+          <div class="thumb"><img src="assets/projects/customer-churn.png" alt="Customer Churn Prediction dashboard" loading="lazy"></div>
+          <div class="project-body">
+            <span class="track">Data &amp; AI</span>
+            <h3>Customer Churn Prediction</h3>
+            <p>Machine-learning project to identify customers at risk of churn, from data cleaning and feature preparation to model prediction.</p>
+            <ul class="tags"><li>Python</li><li>Pandas</li><li>Machine Learning</li></ul>
+            <a class="project-link" href="https://github.com/mathiha-amreen-mu-data/customer-churn-prediction" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+        <article class="project-card reveal" data-track="data-ai">
+          <div class="thumb"><img src="assets/projects/genai-assistant.png" alt="Generative AI Data Analysis Assistant interface" loading="lazy"></div>
+          <div class="project-body">
+            <span class="track">Data &amp; AI</span>
+            <h3>Generative AI Data Analysis Assistant</h3>
+            <p>An AI assistant that answers data questions in plain English by generating SQL and visualising the results as charts.</p>
+            <ul class="tags"><li>Python</li><li>Generative AI</li><li>SQL</li></ul>
+            <a class="project-link" href="https://github.com/mathiha-amreen-mu-data/generative-ai-data-analysis-assistant" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="experience">
+    <div class="wrap">
+      <p class="kicker reveal">Experience</p>
+      <h2 class="reveal">My journey so far</h2>
+      <div class="timeline" style="margin-top:36px">
+        <div class="timeline-item reveal">
+          <p class="when">Apr 2026 – Nov 2026</p>
+          <h3>Technical &amp; Operations Executive (Remote)</h3>
+          <p class="org">International Institute of Brilliance &amp; Human Advancement, Theni</p>
+          <p>Supported CTO-led technical and digital operations: lead management and technical support, promotional content, Zoom coordination, bulk SMS campaigns, social media scheduling, and WordPress and LMS maintenance.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <p class="when">2026 · Completed</p>
+          <h3>Data Engineering Intern (Project-Based, Virtual)</h3>
+          <p class="org">SWYNEX</p>
+          <p>One-month project-based internship building data engineering projects with Python, SQL and ETL pipelines. Completed with certificate and recommendation letter.</p>
+        </div>
+        <div class="timeline-item reveal">
+          <p class="when">Earlier Experience</p>
+          <h3>Operations &amp; CRM Roles</h3>
+          <p class="org">Including Casagrand</p>
+          <p>Operations and CRM experience working with 300+ customer records using Salesforce and Excel — data accuracy, reporting and customer process management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="credentials">
+    <div class="wrap">
+      <p class="kicker reveal">Credentials</p>
+      <h2 class="reveal">Job simulations &amp; education</h2>
+      <div class="two-grid" style="margin-top:30px">
+        <div class="info-card reveal">
+          <h3>Tata iQ — GenAI Powered Data Analytics</h3>
+          <p>Job simulation covering generative-AI-powered data analytics tasks.</p>
+          <p class="meta">Forage Job Simulation</p>
+        </div>
+        <div class="info-card reveal">
+          <h3>Deloitte Australia — Data Analytics</h3>
+          <p>Job simulation covering data analysis and forensic technology style tasks.</p>
+          <p class="meta">Job Simulation · Dec 2026</p>
+        </div>
+        <div class="info-card reveal">
+          <h3>BCA — Bachelor of Computer Applications</h3>
+          <p>K.S.G. College of Arts and Science, Bharathiar University.</p>
+          <p class="meta">Completed Nov 2024 · First Class</p>
+        </div>
+        <div class="info-card reveal">
+          <h3>Always Learning</h3>
+          <p>Currently strengthening Airflow, Spark/PySpark, Azure Data Factory, Databricks, Snowflake and dbt through daily study and project practice.</p>
+          <p class="meta">Data Engineering · Data Analytics · AI</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:16px">
+    <div class="wrap">
+      <div class="contact-panel reveal">
+        <h2>Let's connect</h2>
+        <p>I'm open to Data Engineer and Data Analyst opportunities — Coimbatore, Chennai, Bengaluru, Hyderabad or remote. Immediate joiner. I'd love to hear about roles, referrals or collaborations.</p>
+        <div class="contact-links">
+          <a href="mailto:mathihaamreen.mubca@gmail.com">✉️ Email Me</a>
+          <a href="https://www.linkedin.com/in/mathiha-amreen-mu-data/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/mathiha-amreen-mu-data" target="_blank" rel="noopener">GitHub</a>
+          <a href="assets/mathiha-amreen-resume.pdf" download>Download Résumé</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">© 2026 Mathiha Amreen M U · Data Engineer | Data Analyst · Coimbatore, India</div>
+</footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Project image preview">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="Project dashboard preview">
+</div>
+<script>
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('visible'); });
+  }
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('.project-card');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var show = (f === 'all' || card.getAttribute('data-track') === f);
+        card.classList.toggle('hidden', !show);
+        if (show) card.classList.add('visible');
+      });
+    });
+  });
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.project-card .thumb img').forEach(function(img){
+    img.addEventListener('click', function(){
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+    });
+  });
+  function closeLightbox(){ lightbox.classList.remove('open'); lightboxImg.src=''; }
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){ if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
