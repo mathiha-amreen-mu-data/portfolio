@@ -169,9 +169,35 @@
     html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}
     .photo-card,.project-card,.skill-card,.swatch{transition:none}
   }
+
+  /* Hybrid upgrade: honest stats, skills visual, project carousel */
+  .scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--fuchsia),var(--maroon-2),var(--aqua-deep));z-index:60}
+  .stats-band{background:linear-gradient(120deg,var(--maroon-ink),var(--maroon) 60%,var(--maroon-2));color:#fff}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:30px 0}
+  .stat{text-align:center;padding:6px 10px}
+  .stat b{display:block;font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);color:var(--aqua);line-height:1.1}
+  .stat span{font-size:.86rem;color:#f3d9e1;font-weight:600;letter-spacing:.04em}
+  @media(max-width:720px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+  .skill-orbit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:6px 0 34px}
+  .bubble{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:50%;font-weight:750;color:var(--maroon-ink);box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite}
+  .bubble small{display:block;font-weight:600;font-size:.68rem;opacity:.75}
+  .b-lg{width:128px;height:128px;font-size:1.12rem;background:radial-gradient(circle at 32% 28%,#fff,var(--aqua) 72%)}
+  .b-md{width:104px;height:104px;font-size:1rem;background:radial-gradient(circle at 32% 28%,#fff,var(--fuchsia-soft) 55%,#efb9cf)}
+  .b-sm{width:86px;height:86px;font-size:.9rem;background:radial-gradient(circle at 32% 28%,#fff,#f6dfc9)}
+  .bubble:nth-child(2n){animation-delay:-1.4s}.bubble:nth-child(3n){animation-delay:-2.6s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .carousel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .carousel-btns{display:flex;gap:10px;margin-bottom:30px}
+  .carousel-btn{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--maroon);font-size:1.15rem;font-weight:800;cursor:pointer;transition:all .15s ease}
+  .carousel-btn:hover{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+  .projects-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:24px;padding:8px 4px 26px;scrollbar-width:thin;scrollbar-color:var(--maroon-2) var(--aqua-soft)}
+  .project-card{flex:0 0 min(430px,86%);scroll-snap-align:start}
+  .swipe-hint{color:var(--muted);font-size:.88rem;font-weight:600;margin-top:-12px}
+  @media(prefers-reduced-motion:reduce){.bubble{animation:none}.projects-grid{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top">Mathiha <em>Amreen</em></a>
@@ -237,6 +263,15 @@
     </div>
   </div>
 
+  <div class="stats-band">
+    <div class="wrap stats-grid">
+      <div class="stat reveal"><b>6</b><span>Data projects · 3 tracks</span></div>
+      <div class="stat reveal"><b>2.5 yrs</b><span>Operations &amp; CRM experience</span></div>
+      <div class="stat reveal"><b>Python · SQL</b><span>Core toolkit</span></div>
+      <div class="stat reveal"><b>Immediate</b><span>Joiner · Coimbatore / Chennai / Remote</span></div>
+    </div>
+  </div>
+
   <section id="about">
     <div class="wrap">
       <p class="kicker reveal">About Me</p>
@@ -265,6 +300,15 @@
       <p class="kicker reveal">Skills</p>
       <h2 class="reveal">What I <em>work with</em></h2>
       <p class="section-intro reveal">Core tools I use in my projects and internship work, plus the tools I'm currently strengthening — labelled honestly.</p>
+      <div class="skill-orbit reveal" aria-label="Core tools visual">
+        <div class="bubble b-lg"><div>Python<small>core</small></div></div>
+        <div class="bubble b-lg"><div>SQL<small>core</small></div></div>
+        <div class="bubble b-md"><div>Power BI<small>dashboards</small></div></div>
+        <div class="bubble b-md"><div>BigQuery<small>warehouse</small></div></div>
+        <div class="bubble b-sm"><div>ETL</div></div>
+        <div class="bubble b-sm"><div>Excel</div></div>
+        <div class="bubble b-sm"><div>Pandas</div></div>
+      </div>
       <div class="skills-grid">
         <div class="skill-card tilt reveal" data-tilt="4">
           <h3>Core Skills</h3>
@@ -298,6 +342,13 @@
         <button class="filter-btn" data-filter="data-engineer">Data Engineer</button>
         <button class="filter-btn" data-filter="data-analyst">Data Analyst</button>
         <button class="filter-btn" data-filter="data-ai">Data &amp; AI</button>
+      </div>
+      <div class="carousel-head">
+        <p class="swipe-hint">Swipe or use the arrows to see all six projects →</p>
+        <div class="carousel-btns">
+          <button class="carousel-btn" id="projPrev" aria-label="Previous projects">←</button>
+          <button class="carousel-btn" id="projNext" aria-label="Next projects">→</button>
+        </div>
       </div>
       <div class="projects-grid">
         <article class="project-card tilt reveal" data-tilt="5" data-track="data-engineer">
@@ -462,6 +513,7 @@
         card.classList.toggle('hidden', !show);
         if (show) card.classList.add('visible');
       });
+      document.querySelector('.projects-grid').scrollTo({left:0,behavior:'smooth'});
     });
   });
   var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -478,6 +530,21 @@
       el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
     });
   }
+
+  var progress = document.getElementById('scrollProgress');
+  function updateProgress(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+  var track = document.querySelector('.projects-grid');
+  function slideProjects(dir){
+    track.scrollBy({left: dir * Math.min(460, track.clientWidth * 0.9), behavior:'smooth'});
+  }
+  document.getElementById('projPrev').addEventListener('click', function(){ slideProjects(-1); });
+  document.getElementById('projNext').addEventListener('click', function(){ slideProjects(1); });
 </script>
 </body>
 </html>
