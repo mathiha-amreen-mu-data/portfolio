@@ -112,6 +112,12 @@
   .project-card:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(92,17,40,.15)}
   .project-card:hover::before{width:100%}
   .project-card.hidden{display:none}
+
+  .project-media{position:relative;margin:2px 0 4px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#101418;box-shadow:0 8px 20px rgba(61,10,27,.10)}
+  .project-media img{width:100%;height:auto;aspect-ratio:1600/1242;object-fit:cover;transition:transform .45s ease}
+  .project-card:hover .project-media img{transform:scale(1.025)}
+  .project-media figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,250,247,.94);color:var(--maroon);font-size:.72rem;font-weight:750;letter-spacing:.04em;padding:4px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(61,10,27,.18)}
+  @media(max-width:560px){.project-media{border-radius:12px}.project-media figcaption{left:8px;bottom:8px;font-size:.68rem;padding:3px 9px}}
   .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .track{font-size:.73rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;background:var(--aqua-soft);color:#0d5a55;padding:4px 12px;border-radius:999px}
   .status{font-size:.73rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
@@ -164,7 +170,7 @@
   footer .dots span{width:11px;height:11px;border-radius:50%}
   .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
   .reveal.visible{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.badge::before,.hero-bars i,.pipe-step,.contact-panel::before{animation:none}.hero h1 .name::after{animation:none;width:118px}.btn,.skill-card,.project-card,.info-card,.chips li,.filter-btn{transition:none}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.badge::before,.hero-bars i,.pipe-step,.contact-panel::before{animation:none}.hero h1 .name::after{animation:none;width:118px}.btn,.skill-card,.project-card,.project-media img,.info-card,.chips li,.filter-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -279,7 +285,7 @@
     <div class="wrap">
       <p class="kicker reveal">Projects</p>
       <h2 class="reveal">Six projects, <em>three tracks</em></h2>
-      <p class="section-intro reveal">Data Engineering, Data Analytics and Data &amp; AI. Every card shows the project's true status, and each one links to its GitHub repository.</p>
+      <p class="section-intro reveal">Data Engineering, Data Analytics and Data &amp; AI. Every card shows the project's true status, and each one links to its GitHub repository. Project visuals are illustrative previews of each project's design — not live-result screenshots, and no metrics are claimed in them.</p>
       <div class="filters reveal" role="group" aria-label="Filter projects by track">
         <button class="filter-btn active" data-filter="all">All Projects</button>
         <button class="filter-btn" data-filter="data-engineer">Data Engineer</button>
@@ -289,6 +295,10 @@
       <div class="projects-grid">
         <article class="project-card reveal" data-track="data-engineer">
           <div class="card-top"><span class="track">Data Engineer</span><span class="status progress">In Progress</span></div>
+          <figure class="project-media">
+            <img src="assets/projects/enterprise-payment.png" alt="Illustrative preview of the payment data platform: payment sources through an ETL pipeline and warehouse to fraud analytics, with channel and fraud-alert charts" width="1600" height="1242" loading="lazy" decoding="async">
+            <figcaption>Illustrative preview</figcaption>
+          </figure>
           <h3>Enterprise Payment Data Engineering &amp; Fraud Analytics Platform</h3>
           <p>An end-to-end payment data platform: ingesting transactions, transforming them through Bronze–Silver–Gold layers, loading a warehouse, and powering fraud analytics on top.</p>
           <div class="pipeline" aria-label="Pipeline: Source to ETL to Warehouse to Analytics">
@@ -302,6 +312,10 @@
         </article>
         <article class="project-card reveal" data-track="data-engineer">
           <div class="card-top"><span class="track">Data Engineer</span><span class="status progress">In Progress</span></div>
+          <figure class="project-media">
+            <img src="assets/projects/incremental-order-events.png" alt="Illustrative preview of the incremental order-events pipeline monitor: incremental load, validation and warehouse steps with a records-per-batch chart" width="1600" height="1242" loading="lazy" decoding="async">
+            <figcaption>Illustrative preview</figcaption>
+          </figure>
           <h3>Incremental Order Events ETL Pipeline</h3>
           <p>An incremental ETL pipeline for order events — loading only new and changed records, with validation checks before the data reaches the warehouse.</p>
           <ul class="tags"><li>Python</li><li>SQL</li><li>Incremental Loading</li><li>ETL</li></ul>
@@ -309,6 +323,10 @@
         </article>
         <article class="project-card reveal" data-track="data-analyst">
           <div class="card-top"><span class="track">Data Analyst</span><span class="status done">Completed</span></div>
+          <figure class="project-media">
+            <img src="assets/projects/ecommerce-analytics.png" alt="Illustrative preview of the e-commerce analytics dashboard: orders by month, revenue trend and orders by category charts" width="1600" height="1242" loading="lazy" decoding="async">
+            <figcaption>Illustrative preview</figcaption>
+          </figure>
           <h3>E-Commerce Sales &amp; Operations Analytics (Target Brazil)</h3>
           <p>SQL analysis of a Brazilian e-commerce dataset — orders, revenue, customers and delivery performance explored through queries and charts.</p>
           <ul class="tags"><li>SQL</li><li>BigQuery</li><li>Data Analysis</li></ul>
@@ -316,6 +334,10 @@
         </article>
         <article class="project-card reveal" data-track="data-analyst">
           <div class="card-top"><span class="track">Data Analyst</span><span class="status progress">In Progress</span></div>
+          <figure class="project-media">
+            <img src="assets/projects/superstore-sales.png" alt="Illustrative preview of the Superstore sales dashboard: sales by category, sales trend and sales by region charts" width="1600" height="1242" loading="lazy" decoding="async">
+            <figcaption>Illustrative preview</figcaption>
+          </figure>
           <h3>Superstore Sales &amp; Profitability Dashboard</h3>
           <p>An interactive dashboard showing sales and profit by category, region and time — built for quick, clear business insights.</p>
           <ul class="tags"><li>Power BI</li><li>DAX</li><li>Excel</li><li>Dashboard</li></ul>
@@ -323,6 +345,10 @@
         </article>
         <article class="project-card reveal" data-track="data-ai">
           <div class="card-top"><span class="track">Data &amp; AI</span><span class="status progress">In Progress</span></div>
+          <figure class="project-media">
+            <img src="assets/projects/customer-churn.png" alt="Illustrative preview of the customer churn analysis: churn by contract type, customer mix and the machine-learning prediction flow" width="1600" height="1242" loading="lazy" decoding="async">
+            <figcaption>Illustrative preview</figcaption>
+          </figure>
           <h3>Customer Churn Prediction</h3>
           <p>A machine-learning project to identify customers at risk of churn, from data cleaning and feature preparation to model prediction.</p>
           <ul class="tags"><li>Python</li><li>Pandas</li><li>Machine Learning</li></ul>
@@ -330,6 +356,10 @@
         </article>
         <article class="project-card reveal" data-track="data-ai">
           <div class="card-top"><span class="track">Data &amp; AI</span><span class="status progress">In Progress</span></div>
+          <figure class="project-media">
+            <img src="assets/projects/genai-assistant.png" alt="Illustrative preview of the Generative AI data assistant: a plain-English question, generated SQL and a sales-by-category answer chart" width="1600" height="1242" loading="lazy" decoding="async">
+            <figcaption>Illustrative preview</figcaption>
+          </figure>
           <h3>Generative AI-Powered Data Analysis Assistant</h3>
           <p>An AI assistant that answers data questions in plain English by generating SQL and visualising the results as charts.</p>
           <ul class="tags"><li>Python</li><li>Generative AI</li><li>SQL</li></ul>
